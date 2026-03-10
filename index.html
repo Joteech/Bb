@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Miracle Portfolio — Your Name</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Interactive portfolio with animations, character SVG, typed miracle text and smooth interactions">
+</head>
+<body>
+  <!-- Decorative particle canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <nav class="nav container">
+      <h1 class="brand">Miracle<span>Studio</span></h1>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" aria-pressed="false" title="Toggle theme">🌙</button>
+    </nav>
+
+    <section class="hero container">
+      <div class="hero-left">
+        <h2 class="eyebrow">Hello — I'm</h2>
+        <h1 class="name">Your Name <span class="accent">.</span></h1>
+        <p class="typed" aria-live="polite"></p>
+
+        <div class="cta">
+          <a class="btn" href="#work">See my work</a>
+          <a class="btn ghost" href="assets/Resume.pdf" download>Download Resume</a>
+        </div>
+
+        <div class="socials">
+          <!-- replace with your links -->
+          <a href="#">GitHub</a>
+          <a href="#">Dribbble</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Animated SVG character -->
+        <div class="character" id="character" role="img" aria-label="Friendly character waving">
+          <!-- Simple SVG character that waves its hand -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#6dd3f7" />
+                <stop offset="100%" stop-color="#7b61ff" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(20,10)">
+              <!-- Body -->
+              <ellipse cx="80" cy="110" rx="48" ry="60" fill="url(#g1)" opacity="0.95" />
+              <!-- Head -->
+              <circle cx="80" cy="50" r="32" fill="#fff" stroke="#2b2b2b" stroke-width="2" />
+              <!-- Eyes -->
+              <circle cx="70" cy="46" r="3" fill="#2b2b2b" />
+              <circle cx="90" cy="46" r="3" fill="#2b2b2b" />
+              <!-- Smile -->
+              <path d="M68 56 Q80 66 92 56" stroke="#2b2b2b" stroke-width="2" fill="transparent" stroke-linecap="round"/>
+
+              <!-- Left arm (static) -->
+              <path class="arm" id="arm-left" d="M40 90 Q34 80 44 70" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round" fill="none" />
+
+              <!-- Right arm (waving) grouped so we can animate transform) -->
+              <g id="wave" transform-origin="140 60">
+                <path class="arm" d="M120 80 Q140 70 150 56" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round" fill="none" />
+                <circle cx="152" cy="52" r="6" fill="#fff" stroke="#2b2b2b" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Image card with subtle parallax -->
+        <div class="image-card" data-tilt>
+          <img src="assets/placeholder.jpg" alt="Project preview" />
+          <div class="image-overlay">Featured Project</div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="about" class="container about">
+      <h3>About me</h3>
+      <p>I build delightful and useful things — interfaces, micro-interactions and visual stories that people enjoy. I like clean code and surprising micro-animations that feel like magic.</p>
+      <div class="skills-grid">
+        <div class="skill">HTML &amp; CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">UI / UX</div>
+        <div class="skill">Animations</div>
+      </div>
+    </section>
+
+    <section id="work" class="container work">
+      <h3>Selected work</h3>
+      <div class="cards">
+        <!-- Each card can be clicked to open a modal/detail -->
+        <article class="card" tabindex="0" data-title="Project One">
+          <img src="assets/project1.jpg" alt="Project one preview">
+          <div class="card-body">
+            <h4>Project One</h4>
+            <p>Interactive UI with micro-animations and accessible controls.</p>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-title="Project Two">
+          <img src="assets/project2.jpg" alt="Project two preview">
+          <div class="card-body">
+            <h4>Project Two</h4>
+            <p>Design system & components library demonstrating polish at scale.</p>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" data-title="Project Three">
+          <img src="assets/project3.jpg" alt="Project three preview">
+          <div class="card-body">
+            <h4>Project Three</h4>
+            <p>Animated storytelling and an immersive landing experience.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h3>Contact</h3>
+      <p>Want to build something together? Send a message.</p>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <textarea name="message" rows="4" placeholder="Message" required></textarea>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">© <span id="year"></span> Your Name — Made with ✨</div>
+  </footer>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>
